@@ -1,0 +1,15 @@
+name: LISAN CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required files
+        run: test -f frontend/index.html && test -f backend/src/index.ts && test -f backend/wrangler.toml
+      - name: Basic secret hygiene check
+        run: '! grep -rnE "AIza[0-9A-Za-z\-_]{35}|BEGIN PRIVATE KEY" frontend backend || exit 1'
