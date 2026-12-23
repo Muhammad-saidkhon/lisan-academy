@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LISAN ACADEMY — لِسَان (v0.4 Pro)</title>
+  <title>LISAN ACADEMY — لِسَان (v0.5 Pro)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
     }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    .wrap { max-width:1040px; margin:0 auto; padding:18px; }
+    .wrap { max-width:1060px; margin:0 auto; padding:18px; }
     header, .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:14px; }
     header { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; }
     .brand { display:flex; gap:12px; align-items:center; }
@@ -31,12 +31,21 @@
     button { cursor:pointer; }
     button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
     .ar-box { font-size:28px; line-height:2.1; text-align:right; background:var(--bg); border-radius:12px; padding:16px; margin:12px 0; }
-    .cert-frame { border:3px solid var(--gold); border-radius:14px; padding:18px; background:var(--bg); margin:10px 0; }
-    .cert-ref { width:100%; max-height:360px; object-fit:contain; border-radius:12px; border:1px solid var(--border); background:#fff; margin-top:10px; }
+    .cert-frame { border:3px solid var(--gold); border-radius:16px; padding:24px; background:var(--bg); margin:10px 0; }
+    .cert-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:14px; font-size:14px; color:var(--muted); }
+    .cert-ref { width:100%; max-height:340px; object-fit:contain; border-radius:12px; border:1px solid var(--border); background:#fff; margin-top:12px; }
     .cert-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-top:12px; }
     .cert-badge { border:1px solid var(--border); border-radius:10px; padding:10px; text-align:center; font-weight:600; cursor:pointer; }
+    .list { margin:8px 0 0; padding-left:18px; }
     .muted { color:var(--muted); font-size:14px; }
     .hidden { display:none; }
+    @media print {
+      body { background:#fff; color:#000; }
+      header, nav, #t-cert .row, #t-cert p#cOut, .cert-grid, #t-cert > h2 { display:none !important; }
+      .wrap { max-width:none; padding:0; }
+      .card, .cert-frame { border-width:4px; border-color:#c59b27; background:#fff; margin:0; }
+      .cert-ref { max-height:260px; }
+    }
   </style>
 </head>
 <body>
@@ -50,7 +59,10 @@
         </div>
       </div>
       <div class="row" id="lvls"></div>
-      <button id="theme" type="button">Tungi rejim</button>
+      <div class="row">
+        <button id="diacriticsBtn" type="button">Harakat: ON</button>
+        <button id="theme" type="button">Tungi rejim</button>
+      </div>
     </header>
 
     <nav id="tabs">
@@ -74,6 +86,8 @@
         <button id="resetState" type="button">Progressni tozalash</button>
       </div>
       <p id="apiStatus" class="muted"></p>
+      <h3>Xatolar daftari (takrorlash uchun)</h3>
+      <ul id="mistakesList" class="list muted"></ul>
     </section>
 
     <section class="card hidden" id="t-read">
@@ -122,13 +136,19 @@
     <section class="card hidden" id="t-cert">
       <h2>Certificates</h2>
       <div class="cert-frame" id="certPreview">
-        <div class="ar" lang="ar" style="font-size:26px;text-align:center;">أَكَادِيمِيَّةُ لِسَان — شَهَادَةُ إِتْمَامِ دَوْرَةٍ</div>
-        <p style="text-align:center;margin:6px 0;">ID: <code id="cId"></code></p>
+        <div class="ar" lang="ar" style="font-size:28px;text-align:center;">أَكَادِيمِيَّةُ لِسَان — شَهَادَةُ إِتْمَامِ دَوْرَةٍ</div>
+        <h3 id="cHolder" style="text-align:center;margin:10px 0 4px;">Talaba ismi ko‘rsatilmagan</h3>
+        <p style="text-align:center;margin:4px 0;">Daraja: <b id="cLvl">A1</b> • ID: <code id="cId"></code></p>
+        <div class="cert-meta">
+          <span id="cDate">Sana: —</span>
+          <span id="cSigStatus">Holat: Namuna</span>
+        </div>
         <img class="cert-ref" src="./assets/certs-grid.jpg" alt="A1-C2 sertifikat shablonlari" onerror="this.style.display='none'" />
       </div>
       <div class="row">
         <input id="studentName" placeholder="Talaba F.I.Sh. (imzo uchun)" style="flex:1;min-width:200px;" />
         <button id="cSign" type="button">Sertifikat imzolash (API)</button>
+        <button id="cPrint" type="button">Chop etish / PDF</button>
       </div>
       <div class="row" style="margin-top:8px;">
         <input id="cIn" placeholder="LSN-A1-..." style="flex:1;min-width:200px;" />
@@ -140,7 +160,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "lisan_v04_state";
+    const STORAGE_KEY = "lisan_v05_state";
+    const DIACRITICS_RE = /[\u064B-\u065F\u0670]/g;
     const D = {
       A1:{m:"O‘zbekcha ko‘proq",c:"#2f855a",ar:"السَّلَامُ عَلَيْكُمْ، أَنَا طَالِبٌ.",uz:"Assalomu alaykum, men talabaman.",opts:["Talaba","Shifokor"],ans:0,v:["كِتَابٌ — Kitob","قَلَمٌ — Qalam"],g:"Mubtado + Xabar"},
       A2:{m:"O‘zbekcha + arabcha",c:"#0f766e",ar:"أَقْرَأُ كِتَابًا كُلَّ صَبَاحٍ.",uz:"Har tong kitob o‘qiyman.",opts:["Ertalab","Kechqurun"],ans:0,v:["مَكْتَبَةٌ — Kutubxona","يَوْمٌ — Kun"],g:"Hozirgi zamon fe’li"},
@@ -150,17 +171,21 @@
       C2:{m:"Deyarli to‘liq arabcha",c:"#0f243e",ar:"يَسْتَدْعِي التَّحْقِيقُ تَمْيِيزًا دَقِيقًا.",uz:"Tahqiq aniq farqlashni talab qiladi.",opts:["تمييز دقيق","تخمين"],ans:0,v:["مَجَازٌ — Majoz","حَقِيقَةٌ — Haqiqat"],g:"Semantika va balog‘at"}
     };
 
-    const defaultState = { lvl:"A1", tab:"dash", theme:"light", done:0, vi:0, apiUrl:"", lastCertId:"" };
+    const defaultState = {
+      lvl:"A1", tab:"dash", theme:"light", diacritics:true,
+      done:0, vi:0, apiUrl:"", lastCertId:"", studentName:"", certDate:"", certVerified:false,
+      mistakes:[]
+    };
     let state = { ...defaultState };
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       state = { ...defaultState, ...saved };
       if (!D[state.lvl]) state.lvl = "A1";
+      if (!Array.isArray(state.mistakes)) state.mistakes = [];
     } catch {}
 
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-    }
+    const fmtAr = (t) => (state.diacritics ? t : t.replace(DIACRITICS_RE, "")).normalize("NFC");
+    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
 
     const lvls = document.getElementById("lvls");
     const cg = document.getElementById("certLevels");
@@ -192,6 +217,16 @@
       const isDark = state.theme === "dark";
       document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
       document.getElementById("theme").textContent = isDark ? "Kunduzgi rejim" : "Tungi rejim";
+      document.getElementById("diacriticsBtn").textContent = state.diacritics ? "Harakat: ON" : "Harakat: OFF";
+    }
+
+    function renderMistakes() {
+      const ul = document.getElementById("mistakesList");
+      if (!state.mistakes.length) {
+        ul.innerHTML = "<li>Hozircha xatolar yo‘q.</li>";
+        return;
+      }
+      ul.innerHTML = state.mistakes.slice(0, 8).map(m => `<li><b>${m.lvl}</b>: ${m.text}</li>`).join("");
     }
 
     function render() {
@@ -200,11 +235,12 @@
       setTab(state.tab);
       [...lvls.children].forEach(b => b.classList.toggle("active", b.textContent === state.lvl));
       document.getElementById("meta").textContent = `${state.lvl} • ${x.m}`;
-      document.getElementById("stats").textContent = `Daraja: ${state.lvl} | Yakunlangan: ${state.done} ta | Kunlik maqsad: 20 daq`;
+      document.getElementById("stats").textContent = `Daraja: ${state.lvl} | Yakunlangan: ${state.done} ta | Xatolar: ${state.mistakes.length} ta | Kunlik maqsad: 20 daq`;
       document.getElementById("apiUrl").value = state.apiUrl || "";
       document.getElementById("apiStatus").textContent = state.apiUrl ? `Ulangan API: ${state.apiUrl}` : "API URL hali kiritilmagan (faqat lokal rejim).";
+      renderMistakes();
 
-      document.getElementById("rAr").textContent = x.ar.normalize("NFC");
+      document.getElementById("rAr").textContent = fmtAr(x.ar);
       document.getElementById("rUz").textContent = x.uz;
       const ro = document.getElementById("rOpts");
       ro.innerHTML = "";
@@ -215,16 +251,28 @@
         b.onclick = () => {
           const ok = i === x.ans;
           document.getElementById("rRes").textContent = ok ? "To‘g‘ri!" : "Qayta urining.";
-          if (ok) { state.done++; saveState(); render(); }
+          if (ok) {
+            state.done++;
+          } else {
+            state.mistakes.unshift({ lvl: state.lvl, text: `Reading savolida «${o}» tanlandi` });
+          }
+          saveState();
+          render();
         };
         ro.appendChild(b);
       });
 
-      document.getElementById("vAr").textContent = x.v[state.vi % x.v.length];
+      document.getElementById("vAr").textContent = fmtAr(x.v[state.vi % x.v.length]);
       document.getElementById("vUz").textContent = "Kartani almashtirish uchun «Keyingi» bosing.";
       document.getElementById("gTxt").textContent = x.g;
+
       const certId = state.lastCertId || `LSN-${state.lvl}-2026`;
       document.getElementById("cId").textContent = certId;
+      document.getElementById("cLvl").textContent = state.lvl;
+      document.getElementById("cHolder").textContent = state.studentName || "Talaba ismi ko‘rsatilmagan";
+      document.getElementById("cDate").textContent = `Sana: ${state.certDate || "—"}`;
+      document.getElementById("cSigStatus").textContent = `Holat: ${state.certVerified ? "Imzolangan / Tasdiqlangan" : "Namuna"}`;
+      document.getElementById("studentName").value = state.studentName || "";
       document.getElementById("certPreview").style.borderColor = x.c;
     }
 
@@ -232,24 +280,10 @@
       const b = e.target.closest("button[data-t]");
       if (b) setTab(b.dataset.t);
     };
-
-    document.getElementById("theme").onclick = () => {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      saveState();
-      applyTheme();
-    };
-
-    document.getElementById("saveApi").onclick = () => {
-      state.apiUrl = document.getElementById("apiUrl").value.trim().replace(/\/+$/, "");
-      saveState();
-      render();
-    };
-
-    document.getElementById("resetState").onclick = () => {
-      state = { ...defaultState };
-      saveState();
-      render();
-    };
+    document.getElementById("diacriticsBtn").onclick = () => { state.diacritics = !state.diacritics; saveState(); render(); };
+    document.getElementById("theme").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); };
+    document.getElementById("saveApi").onclick = () => { state.apiUrl = document.getElementById("apiUrl").value.trim().replace(/\/+$/, ""); saveState(); render(); };
+    document.getElementById("resetState").onclick = () => { state = { ...defaultState }; saveState(); render(); };
 
     document.getElementById("play").onclick = () => {
       if (!("speechSynthesis" in window)) return;
@@ -314,7 +348,8 @@
     document.getElementById("cSign").onclick = async () => {
       const fullName = document.getElementById("studentName").value.trim();
       if (!fullName) { document.getElementById("cOut").textContent = "Avval talaba ismini kiriting."; return; }
-      if (!state.apiUrl) { document.getElementById("cOut").textContent = "Dashboard’da Worker API URL kiriting."; return; }
+      state.studentName = fullName;
+      if (!state.apiUrl) { saveState(); render(); document.getElementById("cOut").textContent = "Dashboard’da Worker API URL kiriting."; return; }
       try {
         const res = await fetch(`${state.apiUrl}/api/certificates/sign`, {
           method: "POST",
@@ -322,7 +357,12 @@
           body: JSON.stringify({ level: state.lvl, fullName })
         });
         const data = await res.json();
-        if (data.certId) { state.lastCertId = data.certId; saveState(); }
+        if (data.certId) {
+          state.lastCertId = data.certId;
+          state.certDate = (data.issuedAt || new Date().toISOString()).slice(0, 10);
+          state.certVerified = true;
+          saveState();
+        }
         document.getElementById("cOut").textContent = data.certId ? `Imzolandi: ${data.certId}` : JSON.stringify(data);
         render();
       } catch {
@@ -330,13 +370,16 @@
       }
     };
 
+    document.getElementById("cPrint").onclick = () => window.print();
+
     document.getElementById("cChk").onclick = async () => {
       const id = document.getElementById("cIn").value.trim().toUpperCase();
       const validFormat = /^LSN-(A1|A2|B1|B2|C1|C2)-[A-Z0-9-]+$/.test(id);
       if (!validFormat) { document.getElementById("cOut").textContent = "Noto‘g‘ri ID formati."; return; }
       if (state.apiUrl) {
         try {
-          const res = await fetch(`${state.apiUrl}/api/certificates/verify?id=${encodeURIComponent(id)}`);
+          const nameParam = state.studentName ? `&fullName=${encodeURIComponent(state.studentName)}` : "";
+          const res = await fetch(`${state.apiUrl}/api/certificates/verify?id=${encodeURIComponent(id)}${nameParam}`);
           const data = await res.json();
           document.getElementById("cOut").textContent = data.valid ? `Tasdiqlandi: ${id}` : `API javobi: ${JSON.stringify(data)}`;
           return;
