@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LISAN ACADEMY — لِسَان</title>
+  <style>
+    :root {
+      --bg: #f6f7fb; --card: #ffffff; --text: #151822;
+      --muted: #5a6275; --accent: #0f766e; --accent-soft: #e6f4f1; --border: #e2e6f0;
+    }
+    [data-theme="dark"] {
+      --bg: #0f131a; --card: #181e29; --text: #eef2f8;
+      --muted: #9aa4b8; --accent: #2dd4bf; --accent-soft: #132c2b; --border: #2a3345;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 20px; }
+    header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); padding: 16px 20px; border-radius: 16px; }
+    .brand h1 { margin: 0; font-size: 22px; }
+    .ar { font-family: "Amiri", "Geeza Pro", "Traditional Arabic", serif; direction: rtl; unicode-bidi: isolate; }
+    .levels, .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, select, textarea { font: inherit; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 8px 12px; cursor: pointer; }
+    button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tabs { margin: 16px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .arabic-box { font-size: 28px; line-height: 2.1; text-align: right; background: var(--bg); padding: 16px; border-radius: 12px; margin: 12px 0; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>LISAN ACADEMY <span class="ar" lang="ar">لِسَان</span></h1>
+        <small id="levelRatio" style="color:var(--muted)"></small>
+      </div>
+      <div class="levels" id="levelButtons"></div>
+      <button id="themeBtn" type="button">Tungi rejim</button>
+    </header>
+    <nav class="tabs" id="navTabs">
+      <button class="active" data-tab="reading">O‘qish</button>
+      <button data-tab="listening">Eshitish</button>
+      <button data-tab="writing">Yozish</button>
+      <button data-tab="speaking">Gapirish</button>
+    </nav>
+    <section class="card" id="tab-reading">
+      <h2>O‘qish — <span class="ar" lang="ar">القراءة</span></h2>
+      <div class="arabic-box ar" lang="ar" id="readingAr"></div>
+      <p id="readingUz"></p>
+    </section>
+    <section class="card hidden" id="tab-listening">
+      <h2>Eshitish — <span class="ar" lang="ar">الاستماع</span></h2>
+      <button id="playArBtn" type="button">Eshitish</button>
+      <button id="stopArBtn" type="button">To‘xtatish</button>
+    </section>
+    <section class="card hidden" id="tab-writing">
+      <h2>Yozish — <span class="ar" lang="ar">الكتابة</span></h2>
+      <textarea id="writingInput" class="ar" lang="ar" rows="3" style="width:100%;font-size:24px;">أَنَا أَتَعَلَّمُ العَرَبِيَّةَ</textarea>
+    </section>
+    <section class="card hidden" id="tab-speaking">
+      <h2>Gapirish — <span class="ar" lang="ar">المحادثة</span></h2>
+      <button id="recBtn" type="button">Yozishni boshlash</button>
+      <p id="recStatus" style="color:var(--muted)"></p>
+      <audio id="recAudio" controls class="hidden" style="width:100%;margin-top:10px;"></audio>
+    </section>
+  </div>
+  <script>
+    const DATA = {
+      A1: { ratio: "A1 — Asosan o‘zbekcha", ar: "السَّلَامُ عَلَيْكُمْ، أَنَا طَالِبٌ فِي مَعْهَدِ لِسَان.", uz: "Assalomu alaykum, men Lisan akademiyasida talabaman." },
+      A2: { ratio: "A2 — O‘zbekcha + arabcha", ar: "أَقْرَأُ كِتَابًا جَدِيدًا كُلَّ صَبَاحٍ.", uz: "Har tong yangi kitob o‘qiyman." },
+      B1: { ratio: "B1 — Arabcha ko‘payadi", ar: "تُسَاعِدُ القِرَاءَةُ اليَوْمِيَّةُ عَلَى فَهْمِ النُّصُوصِ.", uz: "Kundalik o‘qish matnlarni tushunishga yordam beradi." },
+      B2: { ratio: "B2 — Arabcha asosiy til", ar: "إِنَّ الِاسْتِمْرَارَ فِي التَّعَلُّمِ يَبْنِي مَهَارَةً رَاسِخَةً.", uz: "O‘qishda davomiylik mustahkam ko‘nikma hosil qiladi." },
+      C1: { ratio: "C1 — Asosan arabcha", ar: "تَتَجَلَّى دِقَّةُ التَّعْبِيرِ فِي اخْتِيَارِ السِّيَاقِ المُنَاسِبِ.", uz: "Ifoda aniqligi mos kontekstni tanlashda ko‘rinadi." },
+      C2: { ratio: "C2 — Deyarli to‘liq arabcha", ar: "يَسْتَدْعِي التَّحْلِيلُ اللُّغَوِيُّ تَمْيِيزًا دَقِيقًا بَيْنَ المَجَازِ وَالحَقِيقَةِ.", uz: "Til tahlili majoz va haqiqatni aniq farqlashni talab qiladi." }
+    };
+    let current = "A1";
+    const box = document.getElementById("levelButtons");
+    Object.keys(DATA).forEach((lvl) => {
+      const b = document.createElement("button");
+      b.textContent = lvl;
+      if (lvl === current) b.classList.add("active");
+      b.onclick = () => {
+        current = lvl;
+        [...box.children].forEach((x) => x.classList.toggle("active", x.textContent === lvl));
+        document.getElementById("levelRatio").textContent = DATA[lvl].ratio;
+        document.getElementById("readingAr").textContent = DATA[lvl].ar;
+        document.getElementById("readingUz").textContent = DATA[lvl].uz;
+      };
+      box.appendChild(b);
+    });
+    box.firstChild.click();
+    document.getElementById("navTabs").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-tab]");
+      if (!b) return;
+      document.querySelectorAll("#navTabs button").forEach((x) => x.classList.toggle("active", x === b));
+      document.querySelectorAll("section[id^='tab-']").forEach((s) => s.classList.add("hidden"));
+      document.getElementById("tab-" + b.dataset.tab).classList.remove("hidden");
+    });
+    document.getElementById("themeBtn").onclick = (e) => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      e.target.textContent = dark ? "Tungi rejim" : "Kunduzgi rejim";
+    };
+    document.getElementById("playArBtn").onclick = () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(DATA[current].ar);
+      u.lang = "ar-SA";
+      window.speechSynthesis.speak(u);
+    };
+    document.getElementById("stopArBtn").onclick = () => window.speechSynthesis?.cancel();
+    let mr = null, chunks = [];
+    document.getElementById("recBtn").onclick = async () => {
+      const st = document.getElementById("recStatus");
+      const au = document.getElementById("recAudio");
+      if (mr && mr.state === "recording") { mr.stop(); document.getElementById("recBtn").textContent = "Yozishni boshlash"; return; }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mr = new MediaRecorder(stream); chunks = [];
+        mr.ondataavailable = (ev) => chunks.push(ev.data);
+        mr.onstop = () => {
+          au.src = URL.createObjectURL(new Blob(chunks, { type: "audio/webm" }));
+          au.classList.remove("hidden");
+          stream.getTracks().forEach((t) => t.stop());
+          st.textContent = "Ovoz yozildi.";
+        };
+        mr.start(); document.getElementById("recBtn").textContent = "To‘xtatish"; st.textContent = "Gapiring...";
+      } catch { st.textContent = "Mikrofon ruxsati berilmadi."; }
+    };
+  </script>
+</body>
+</html>
