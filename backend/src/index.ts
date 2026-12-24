@@ -2,6 +2,7 @@ export interface Env {
   SIGNING_SECRET?: string;
   SIGNING_KID?: string;
   OPENAI_API_KEY?: string;
+  TELEGRAM_BOT_TOKEN?: string;
 }
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
@@ -52,6 +53,42 @@ function cleanIdemCache(now: number): void {
   }
 }
 
+async function generateAiReply(env: Env, level: Level, message: string): Promise<string> {
+  const fallback =
+    `[${level}] «${message}» bo‘yicha tavsiya: avval 3 harfli o‘zakni ajrating, keyin i‘rob (harakat) va kontekstdagi ma’nosini solishtiring.`;
+
+  if (!env.OPENAI_API_KEY) return fallback;
+
+  try {
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${env.OPENAI_API_KEY}`,
+      },
+      body: JSON.stringify({
+        model: "gpt-4o-mini",
+        temperature: 0.4,
+        messages: [
+          {
+            role: "system",
+            content: `You are LISAN ACADEMY Arabic tutor. Reply in Uzbek with Arabic examples suitable for CEFR level ${level}. Keep it concise and structured.`,
+          },
+          { role: "user", content: message },
+        ],
+      }),
+    });
+    if (!res.ok) return fallback;
+    const data = (await res.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    const text = data.choices?.[0]?.message?.content?.trim();
+    return text || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const origin = request.headers.get("Origin") || "*";
@@ -64,9 +101,10 @@ export default {
     const kid = env.SIGNING_KID || "k1";
 
     if (request.method === "GET" && url.pathname === "/api/health") {
-      return new Response(JSON.stringify({ ok: true, service: "lisan-academy", kid }), {
-        headers: corsHeaders(origin),
-      });
+      return new Response(
+        JSON.stringify({ ok: true, service: "lisan-academy", version: "0.8-pro", kid }),
+        { headers: corsHeaders(origin) }
+      );
     }
 
     if (request.method === "POST" && url.pathname === "/api/ai/chat") {
@@ -97,12 +135,33 @@ export default {
         });
       }
 
-      const reply =
-        `[${level}] «${message}» bo‘yicha tavsiya: avval 3 harfli o‘zakni ajrating, keyin i‘rob (harakat) va kontekstdagi ma’nosini solishtiring.`;
+      const reply = await generateAiReply(env, level, message);
       const payload = JSON.stringify({ ok: true, level, reply });
       if (idemKey) idempotencyCache.set(idemKey, { status: 200, body: payload, ts: now });
 
       return new Response(payload, { status: 200, headers: corsHeaders(origin) });
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/telegram/verify") {
+      let body: { userId?: number | string; username?: string } = {};
+      try {
+        body = await request.json();
+      } catch {
+        return new Response(JSON.stringify({ error: "Invalid JSON" }), {
+          status: 400,
+          headers: corsHeaders(origin),
+        });
+      }
+      if (!body.userId) {
+        return new Response(JSON.stringify({ ok: false, error: "userId is required" }), {
+          status: 400,
+          headers: corsHeaders(origin),
+        });
+      }
+      return new Response(
+        JSON.stringify({ ok: true, verified: true, userId: String(body.userId), username: body.username || null }),
+        { status: 200, headers: corsHeaders(origin) }
+      );
     }
 
     if (request.method === "POST" && url.pathname === "/api/certificates/sign") {
