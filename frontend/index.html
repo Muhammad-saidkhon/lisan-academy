@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LISAN ACADEMY — لِسَان (v0.5 Pro)</title>
+  <title>LISAN ACADEMY — لِسَان (v0.7 Pro)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
@@ -84,6 +84,11 @@
         <input id="apiUrl" placeholder="Worker API URL (masalan: https://lisan-api.example.workers.dev)" style="flex:1;min-width:260px;" />
         <button id="saveApi" type="button">API saqlash</button>
         <button id="resetState" type="button">Progressni tozalash</button>
+        <button id="exportState" type="button">JSON eksport</button>
+        <label style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer;">
+          JSON import
+          <input id="importState" type="file" accept="application/json" style="display:none;" />
+        </label>
       </div>
       <p id="apiStatus" class="muted"></p>
       <h3>Xatolar daftari (takrorlash uchun)</h3>
@@ -155,6 +160,7 @@
         <button id="cChk" type="button">Tekshirish</button>
       </div>
       <p id="cOut"></p>
+      <p id="cVerifyLink" class="muted"></p>
       <div class="cert-grid" id="certLevels"></div>
     </section>
   </div>
@@ -193,7 +199,15 @@
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = k;
-      b.onclick = () => { state.lvl = k; state.vi = 0; saveState(); render(); };
+      b.onclick = () => { state.lvl = k; state.vi = 0; saveState(); const qCert = new URLSearchParams(window.location.search).get("cert");
+    if (qCert) {
+      state.tab = "cert";
+      document.getElementById("cIn").value = qCert.toUpperCase();
+    }
+    render();
+    if (qCert) {
+      document.getElementById("cChk").click();
+    } };
       lvls.appendChild(b);
 
       const card = document.createElement("div");
@@ -267,6 +281,9 @@
       document.getElementById("gTxt").textContent = x.g;
 
       const certId = state.lastCertId || `LSN-${state.lvl}-2026`;
+      const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set("cert", certId);
+      document.getElementById("cVerifyLink").textContent = `Tekshirish havolasi: ${shareUrl.toString()}`;
       document.getElementById("cId").textContent = certId;
       document.getElementById("cLvl").textContent = state.lvl;
       document.getElementById("cHolder").textContent = state.studentName || "Talaba ismi ko‘rsatilmagan";
@@ -284,6 +301,29 @@
     document.getElementById("theme").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); };
     document.getElementById("saveApi").onclick = () => { state.apiUrl = document.getElementById("apiUrl").value.trim().replace(/\/+$/, ""); saveState(); render(); };
     document.getElementById("resetState").onclick = () => { state = { ...defaultState }; saveState(); render(); };
+    document.getElementById("exportState").onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `lisan-progress-${state.lvl}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+    document.getElementById("importState").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        state = { ...defaultState, ...parsed, mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [] };
+        if (!D[state.lvl]) state.lvl = "A1";
+        saveState();
+        render();
+        document.getElementById("apiStatus").textContent = "Progress JSON fayldan tiklandi.";
+      } catch {
+        document.getElementById("apiStatus").textContent = "JSON faylni o‘qib bo‘lmadi.";
+      }
+      e.target.value = "";
+    };
 
     document.getElementById("play").onclick = () => {
       if (!("speechSynthesis" in window)) return;
