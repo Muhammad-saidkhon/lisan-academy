@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>LISAN ACADEMY — Arab tili akademiyasi</title>
   <style>
-    :root { --bg:#f6f3ff; --surface:#fff; --surface-2:#efeaff; --text:#1b1433; --muted:#5d537a; --primary:#6d28d9; --primary-dark:#4c1d95; --accent:#0ea5e9; --ok:#059669; --err:#dc2626; --border:#ddd4f8; }
-    [data-theme="dark"] { --bg:#110d1d; --surface:#1b152d; --surface-2:#261e40; --text:#f3efff; --muted:#b6aad9; --primary:#8b5cf6; --primary-dark:#6d28d9; --accent:#38bdf8; --ok:#34d399; --err:#f87171; --border:#362a5c; }
+    :root { --bg:#f4f0ff; --surface:#fff; --surface-2:#ede7ff; --text:#18112e; --muted:#5c527a; --primary:#6d28d9; --primary-dark:#4c1d95; --accent:#0284c7; --ok:#059669; --err:#dc2626; --border:#d8cef7; }
+    [data-theme="dark"] { --bg:#100c1c; --surface:#1a142c; --surface-2:#251c3d; --text:#f4f0ff; --muted:#b8abd9; --primary:#8b5cf6; --primary-dark:#6d28d9; --accent:#38bdf8; --ok:#34d399; --err:#f87171; --border:#35285a; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
-    .wrap { max-width:1080px; margin:0 auto; padding:16px; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:1160px; margin:0 auto; padding:16px; }
     header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px 18px; }
     .brand { display:flex; align-items:center; gap:12px; }
-    .brand img { width:42px; height:42px; border-radius:10px; object-fit:cover; }
+    .brand img { width:44px; height:44px; border-radius:12px; object-fit:cover; }
     .brand h1 { margin:0; font-size:18px; }
     .brand small { color:var(--muted); display:block; }
     .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
@@ -22,14 +22,22 @@
     button.primary,nav button.active { background:var(--primary); border-color:var(--primary); color:#fff; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:14px; }
     .hidden { display:none; }
-    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:12px 0; }
+    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; margin:12px 0; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
     .stat { background:var(--surface-2); border-radius:12px; padding:12px; }
     .stat .val { font-size:22px; font-weight:700; }
-    .ar { direction:rtl; text-align:right; font-size:24px; line-height:2; background:var(--surface-2); border-radius:12px; padding:14px; margin:10px 0; }
+    .ar { direction:rtl; text-align:right; font-size:24px; line-height:2.1; background:var(--surface-2); border-radius:12px; padding:14px; margin:10px 0; }
+    .ar span.tok { cursor:pointer; padding:2px 4px; border-radius:6px; }
+    .ar span.tok:hover { background:rgba(109,40,217,.16); }
     .status { padding:10px 12px; border-radius:10px; background:var(--surface-2); margin-top:10px; white-space:pre-wrap; }
     .ok { color:var(--ok); } .err { color:var(--err); }
     .msg { padding:10px 12px; border-radius:10px; margin:6px 0; background:var(--surface-2); }
     .msg.user { border-left:4px solid var(--primary); } .msg.ai { border-left:4px solid var(--accent); }
+    table { width:100%; border-collapse:collapse; margin-top:8px; }
+    th,td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+    .bars { display:flex; align-items:flex-end; gap:8px; height:110px; padding:10px; background:var(--surface-2); border-radius:12px; }
+    .bar { flex:1; background:var(--primary); border-radius:8px 8px 0 0; min-height:8px; position:relative; }
+    .bar span { position:absolute; bottom:-20px; left:0; right:0; text-align:center; font-size:11px; color:var(--muted); }
     @media print { header,nav,.no-print { display:none; } body { background:#fff; color:#000; } }
   </style>
 </head>
@@ -38,19 +46,20 @@
     <header>
       <div class="brand">
         <img src="./assets/logo.jpg" alt="LISAN ACADEMY" onerror="this.style.display='none'" />
-        <div><h1>LISAN ACADEMY <span style="color:var(--primary)">لِسَان</span></h1><small>Arab tili akademiyasi • A1–C2</small></div>
+        <div><h1>LISAN ACADEMY <span style="color:var(--primary)">لِسَان</span></h1><small id="userBadge">Mehmon • A1</small></div>
       </div>
-      <div class="row">
+      <div class="row no-print">
         <select id="levelSelect"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
-        <select id="roleSelect"><option value="student">O‘quvchi</option><option value="teacher">Ustoz</option><option value="admin">Admin</option></select>
+        <select id="roleSelect"><option value="student">O‘quvchi</option><option value="teacher">Ustoz</option><option value="admin">Administrator</option></select>
         <button id="diacriticsBtn" type="button">Harakat: ON</button>
         <button id="theme" type="button">Tungi rejim</button>
       </div>
     </header>
-    <nav id="tabs">
-      <button class="active" data-t="dash">Dashboard</button><button data-t="read">Reading</button><button data-t="listen">Listening</button>
-      <button data-t="write">Writing</button><button data-t="speak">Speaking</button><button data-t="vocab">Vocabulary</button>
-      <button data-t="gram">Grammar</button><button data-t="ai">AI Ustoz</button><button data-t="cert">Sertifikatlar</button>
+    <nav id="tabs" class="no-print">
+      <button class="active" data-t="dash">Dashboard</button><button data-t="auth">Kirish</button><button data-t="read">Reading</button>
+      <button data-t="listen">Listening</button><button data-t="write">Writing</button><button data-t="speak">Speaking</button>
+      <button data-t="vocab">Lug‘at</button><button data-t="tests">Testlar</button><button data-t="ai">AI Ustoz</button>
+      <button data-t="cert">Sertifikatlar</button><button data-t="panel">Ustoz / Admin</button>
     </nav>
     <section class="card" id="t-dash">
       <h2>Boshqaruv paneli</h2>
@@ -60,55 +69,82 @@
         <div class="stat"><div>Writing</div><div class="val" id="sWrite">0%</div></div>
         <div class="stat"><div>Speaking</div><div class="val" id="sSpeak">0%</div></div>
       </div>
-      <div class="row no-print">
-        <input id="apiUrl" style="flex:1;min-width:260px;" />
-        <button id="saveApi" class="primary" type="button">API saqlash</button>
-        <button id="checkHealth" type="button">API tekshirish</button>
+      <div class="grid-2">
+        <div class="stat"><strong>7 kunlik faollik</strong><div id="activityBars" class="bars" style="margin-top:8px;"></div></div>
+        <div class="stat"><strong>Kunlik maqsad va API</strong>
+          <div class="row" style="margin-top:8px;"><input id="apiUrl" style="flex:1;min-width:200px;" /><button id="saveApi" class="primary" type="button">Saqlash</button><button id="checkHealth" type="button">Health</button></div>
+          <div id="healthBox" class="status">Tekshirilmagan.</div>
+        </div>
+      </div>
+      <div class="row no-print" style="margin-top:10px;">
         <button id="exportState" type="button">JSON eksport</button>
         <label class="row" style="cursor:pointer;"><span>JSON import</span><input id="importState" type="file" accept="application/json" style="display:none;" /></label>
-        <button id="resetState" type="button">Tozalash</button>
+        <button id="resetState" type="button">Progressni tozalash</button>
       </div>
-      <div id="healthBox" class="status">Tekshirilmagan.</div>
-      <div id="rolePanel" class="status"></div>
     </section>
-    <section class="card hidden" id="t-read"><h2>Reading</h2><div id="readText" class="ar"></div><p id="readTr"></p><div class="row"><input id="readAns" placeholder="Qisqa xulosa..." style="flex:1;" /><button id="readCheck" class="primary" type="button">Tekshirish</button></div><div id="readOut" class="status"></div></section>
-    <section class="card hidden" id="t-listen"><h2>Listening</h2><p id="listenHint"></p><div class="row"><button id="play" class="primary" type="button">Eshitish</button><button id="stop" type="button">To‘xtatish</button><button id="listenDone" type="button">+25%</button></div><div id="listenOut" class="status"></div></section>
-    <section class="card hidden" id="t-write"><h2>Writing</h2><textarea id="writeIn" rows="4" style="width:100%;" placeholder="اكتب هنا..."></textarea><div class="row" style="margin-top:8px;"><button id="wCheck" class="primary" type="button">AI tahlil</button></div><div id="wOut" class="status"></div></section>
-    <section class="card hidden" id="t-speak"><h2>Speaking</h2><div class="row"><button id="rec" class="primary" type="button">Yozish / To‘xtatish</button><button id="speakDone" type="button">+25%</button></div><div id="speakOut" class="status"></div></section>
-    <section class="card hidden" id="t-vocab"><h2>Vocabulary</h2><div id="vocabCard" class="ar"></div><p id="vocabUz"></p><div class="row"><button id="vNext" class="primary" type="button">Keyingi</button><button id="vLearned" type="button">O‘rganildi</button></div></section>
-    <section class="card hidden" id="t-gram"><h2>Grammar</h2><p id="gTxt"></p></section>
-    <section class="card hidden" id="t-ai"><h2>AI Ustoz</h2><div id="aiLog"></div><div class="row" style="margin-top:8px;"><input id="aiIn" placeholder="Savol..." style="flex:1;" /><button id="aiSend" class="primary" type="button">Yuborish</button></div></section>
-    <section class="card hidden" id="t-cert"><h2>Sertifikatlar</h2><div class="row no-print"><input id="studentName" placeholder="F.I.Sh." style="flex:1;min-width:200px;" /><button id="cSign" class="primary" type="button">Imzolash</button><button id="cPrint" type="button">Chop etish</button></div><div class="row no-print" style="margin-top:8px;"><input id="cIn" placeholder="LSN-..." style="flex:1;min-width:200px;" /><button id="cChk" type="button">Tekshirish</button></div><div id="certOut" class="status"></div></section>
+    <section class="card hidden" id="t-auth">
+      <h2>Kirish va profil (Lokal sessiya)</h2>
+      <div class="grid-2">
+        <input id="authName" placeholder="Ism familiya" />
+        <input id="authEmail" placeholder="Email manzil" />
+      </div>
+      <label class="row" style="margin-top:8px;cursor:pointer;"><input id="authConsent" type="checkbox" checked /><span>Maxfiylik siyosati va AI tahlil roziligi</span></label>
+      <div class="row" style="margin-top:8px;"><button id="authSave" class="primary" type="button">Saqlash / Kirish</button><button id="authReset" type="button">Chiqish</button></div>
+      <div id="authOut" class="status">Google / Telegram OAuth keyingi Firebase bosqichida ulanadi.</div>
+    </section>
+    <section class="card hidden" id="t-read"><h2>Reading — O‘qib tushunish</h2><div id="readText" class="ar"></div><div id="wordInfo" class="status">So‘z ustiga bosing — lug‘aviy izoh chiqadi.</div><p id="readTr"></p><div class="row"><input id="readAns" placeholder="Matn mazmunini qisqa yozing..." style="flex:1;" /><button id="readCheck" class="primary" type="button">Tekshirish</button></div><div id="readOut" class="status"></div></section>
+    <section class="card hidden" id="t-listen"><h2>Listening — Tinglab tushunish</h2><p id="listenHint"></p><div class="row"><button id="play" class="primary" type="button">Ijro</button><button id="stop" type="button">To‘xtatish</button><button id="listenDone" type="button">+25%</button></div><div id="listenOut" class="status"></div></section>
+    <section class="card hidden" id="t-write"><h2>Writing — Yozish</h2><div id="arKeys" class="row" style="margin-bottom:8px;"></div><textarea id="writeIn" rows="4" style="width:100%;" dir="rtl" placeholder="اكتب هنا..."></textarea><div class="row" style="margin-top:8px;"><button id="wCheck" class="primary" type="button">AI tahlil</button></div><div id="wOut" class="status"></div></section>
+    <section class="card hidden" id="t-speak"><h2>Speaking — Gapirish</h2><div class="row"><button id="rec" class="primary" type="button">Yozish / To‘xtatish</button><button id="speakDone" type="button">+25%</button></div><div id="speakOut" class="status"></div></section>
+    <section class="card hidden" id="t-vocab"><h2>Lug‘at</h2><div class="row"><input id="vocabSearch" placeholder="Qidiruv (arabcha/o‘zbekcha)..." style="flex:1;" /><button id="vNext" class="primary" type="button">Keyingi</button><button id="vLearned" type="button">O‘rganildi</button></div><div id="vocabCard" class="ar"></div><p id="vocabUz"></p><div id="vocabStats" class="status"></div></section>
+    <section class="card hidden" id="t-tests"><h2>Testlar va grammatika</h2><p id="gTxt"></p><div id="quizBox"></div><button id="quizSubmit" class="primary" type="button" style="margin-top:8px;">Testni topshirish</button><div id="quizOut" class="status"></div></section>
+    <section class="card hidden" id="t-ai"><h2>AI Ustoz</h2><div id="aiLog"></div><div class="row" style="margin-top:8px;"><input id="aiIn" placeholder="Arab tili bo‘yicha savol..." style="flex:1;" /><button id="aiSend" class="primary" type="button">Yuborish</button></div></section>
+    <section class="card hidden" id="t-cert"><h2>Sertifikatlar (Ichki platforma)</h2><div class="row no-print"><input id="studentName" placeholder="F.I.Sh." style="flex:1;min-width:200px;" /><button id="cSign" class="primary" type="button">Imzolash</button><button id="cPrint" type="button">Chop etish</button></div><div class="row no-print" style="margin-top:8px;"><input id="cIn" placeholder="LSN-..." style="flex:1;min-width:200px;" /><button id="cChk" type="button">Tekshirish</button></div><div id="certOut" class="status"></div></section>
+    <section class="card hidden" id="t-panel"><h2>Ustoz va Administrator paneli</h2><div class="row"><input id="taskTitle" placeholder="Yangi topshiriq..." style="flex:1;" /><input id="taskTime" type="number" value="15" style="width:90px;" /><button id="taskAdd" class="primary" type="button">Qo‘shish</button></div><table><thead><tr><th>O‘quvchi</th><th>Daraja</th><th>Ball</th><th>Topshiriq</th></tr></thead><tbody id="rosterBody"></tbody></table></section>
   </div>
   <script>
-    const DEFAULT_API="https://lisan-academy-api.uzbunkown09.workers.dev", STORAGE_KEY="lisan_academy_state_v1";
+    const DEFAULT_API="https://lisan-academy-api.uzbunkown09.workers.dev", STORAGE_KEY="lisan_academy_state_v2";
+    const AR_KEYS=["ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي","َ","ِ","ُ","ّ","ْ"," "];
     const LESSONS={
-      A1:{arVowel:"السَّلَامُ عَلَيْكُمْ، أَنَا طَالِبٌ.",arPlain:"السلام عليكم، أنا طالب.",tr:"Assalomu alaykum, men talabaman.",listenAr:"مَرْحَبًا بِكُمْ.",gram:"Ismiy gap: mubtado va xabar."},
-      A2:{arVowel:"أَدْرُسُ الْعَرَبِيَّةَ كُلَّ يَوْمٍ.",arPlain:"أدرس العربية كل يوم.",tr:"Har kuni arab tilini o‘rganaman.",listenAr:"ذَهَبَ أَحْمَدُ.",gram:"Moziy va muzori‘ fe’llari."},
-      B1:{arVowel:"تُسَاعِدُ التِّقْنِيَّاتُ الْحَدِيثَةُ.",arPlain:"تساعد التقنيات الحديثة.",tr:"Zamonaviy texnologiyalar yordam beradi.",listenAr:"نَاقَشَ الطُّلَّابُ.",gram:"Maf‘ulun bihi va hol."},
-      B2:{arVowel:"إِنَّ الْمُثَابَرَةَ تَبْنِي الْمَعْرِفَةَ.",arPlain:"إن المثابرة تبني المعرفة.",tr:"Qat’iyat bilimni mustahkamlaydi.",listenAr:"تَعْتَمِدُ الْبَلَاغَةُ.",gram:"Inna va uning opa-singillari."},
-      C1:{arVowel:"يَتَجَلَّى إِتْقَانُ اللُّغَةِ فِي السِّيَاقِ.",arPlain:"يتجلى إتقان اللغة في السياق.",tr:"Tilni bilish kontekstda ko‘rinadi.",listenAr:"تَتَنَوَّعُ الْأَسَالِيبُ.",gram:"Shart gaplar."},
-      C2:{arVowel:"لَا يَسْتَقِيمُ الْبَيَانُ إِلَّا بِالدِّقَّةِ.",arPlain:"لا يستقيم البيان إلا بالدقة.",tr:"Bayon aniqlik bilan komil bo‘ladi.",listenAr:"تُعَدُّ الْمُعْجَمِيَّةُ.",gram:"Usuliy tahlil."}
+      A1:{arVowel:"السَّلَامُ عَلَيْكُمْ، أَنَا طَالِبٌ.",arPlain:"السلام عليكم، أنا طالب.",tr:"Assalomu alaykum, men talabaman.",listenAr:"مَرْحَبًا بِكُمْ.",gram:"Ismiy gap: mubtado va xabar.",q:"«طالب» so‘zining ma’nosi nima?",opts:["Talaba","Kitob","Maktab"],ans:0},
+      A2:{arVowel:"أَدْرُسُ الْعَرَبِيَّةَ كُلَّ يَوْمٍ.",arPlain:"أدرس العربية كل يوم.",tr:"Har kuni arab tilini o‘rganaman.",listenAr:"ذَهَبَ أَحْمَدُ.",gram:"Moziy va muzori‘ fe’llari.",q:"«كل يوم» nimani bildiradi?",opts:["Kecha","Har kuni","Ertaga"],ans:1},
+      B1:{arVowel:"تُسَاعِدُ التِّقْنِيَّاتُ الْحَدِيثَةُ.",arPlain:"تساعد التقنيات الحديثة.",tr:"Zamonaviy texnologiyalar yordam beradi.",listenAr:"نَاقَشَ الطُّلَّابُ.",gram:"Maf‘ulun bihi va hol.",q:"Gap qaysi mavzuda?",opts:["Texnologiya","Sayohat","Sport"],ans:0},
+      B2:{arVowel:"إِنَّ الْمُثَابَرَةَ تَبْنِي الْمَعْرِفَةَ.",arPlain:"إن المثابرة تبني المعرفة.",tr:"Qat’iyat bilimni mustahkamlaydi.",listenAr:"تَعْتَمِدُ الْبَلَاغَةُ.",gram:"Inna va uning opa-singillari.",q:"«إنّ» qaysi amalni bajaradi?",opts:["Ismni nasb qiladi","Fe’lni jazm qiladi","Jumlani inkor qiladi"],ans:0},
+      C1:{arVowel:"يَتَجَلَّى إِتْقَانُ اللُّغَةِ فِي السِّيَاقِ.",arPlain:"يتجلى إتقان اللغة في السياق.",tr:"Tilni bilish kontekstda ko‘rinadi.",listenAr:"تَتَنَوَّعُ الْأَسَالِيبُ.",gram:"Shart gaplar.",q:"Til mahorati nimada ko‘rinadi?",opts:["Kontekstda","Faqat yodlashda","Tarjimada"],ans:0},
+      C2:{arVowel:"لَا يَسْتَقِيمُ الْبَيَانُ إِلَّا بِالدِّقَّةِ.",arPlain:"لا يستقيم البيان إلا بالدقة.",tr:"Bayon aniqlik bilan komil bo‘ladi.",listenAr:"تُعَدُّ الْمُعْجَمِيَّةُ.",gram:"Usuliy tahlil.",q:"Bayonning sharti nima?",opts:["Aniqlik","Tezlik","Qisqalik"],ans:0}
     };
-    const VOCAB=[{ar:"مُعَلِّمٌ",plain:"معلم",uz:"O‘qituvchi"},{ar:"كِتَابٌ",plain:"كتاب",uz:"Kitob"},{ar:"مَدْرَسَةٌ",plain:"مدرسة",uz:"Maktab"}];
-    const state={apiUrl:DEFAULT_API,level:"A1",role:"student",diacritics:true,theme:"light",vocabIdx:0,skills:{listen:0,read:0,write:0,speak:0},aiHistory:[]};
+    const VOCAB=[{ar:"مُعَلِّمٌ",plain:"معلم",uz:"O‘qituvchi (ع-ل-م)"},{ar:"كِتَابٌ",plain:"كتاب",uz:"Kitob (ك-ت-ب)"},{ar:"مَدْرَسَةٌ",plain:"مدرسة",uz:"Maktab (د-ر-س)"},{ar:"بَحْثٌ",plain:"بحث",uz:"Tadqiqot (ب-ح-ث)"}];
+    const state={apiUrl:DEFAULT_API,level:"A1",role:"student",diacritics:true,theme:"light",vocabIdx:0,learned:[],skills:{listen:0,read:0,write:0,speak:0},days:[2,4,3,5,4,6,3],user:{name:"Mehmon",email:"",consent:true},roster:[{name:"Ali",level:"A2",pts:720,task:"A2 matn"},{name:"Zarina",level:"B1",pts:680,task:"Insho"},{name:"Sardor",level:"B2",pts:690,task:"Test"}],aiHistory:[]};
     const $=id=>document.getElementById(id);
     const save=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
-    function load(){try{const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(p){Object.assign(state,p,{apiUrl:(p.apiUrl||DEFAULT_API).trim().replace(/\/+$/,""),skills:Object.assign({listen:0,read:0,write:0,speak:0},p.skills||{})});}}catch{}}
+    function load(){try{const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(p){Object.assign(state,p,{apiUrl:(p.apiUrl||DEFAULT_API).trim().replace(/\/+$/,""),skills:Object.assign({listen:0,read:0,write:0,speak:0},p.skills||{}),user:Object.assign({name:"Mehmon",email:"",consent:true},p.user||{})});}}catch{}}
+    function bumpDay(){const d=state.days;d[d.length-1]=Math.min(10,(d[d.length-1]||0)+1);}
     function render(){
       document.documentElement.setAttribute("data-theme",state.theme);
       $("theme").textContent=state.theme==="dark"?"Yorug‘ rejim":"Tungi rejim";
       $("diacriticsBtn").textContent=state.diacritics?"Harakat: ON":"Harakat: OFF";
       $("levelSelect").value=state.level; $("roleSelect").value=state.role; $("apiUrl").value=state.apiUrl;
+      $("userBadge").textContent=`${state.user.name} • ${state.level} • ${state.role}`;
       ["listen","read","write","speak"].forEach(k=>$("s"+k[0].toUpperCase()+k.slice(1)).textContent=state.skills[k]+"%");
+      const maxD=Math.max(1,...state.days);
+      $("activityBars").innerHTML=state.days.map((v,i)=>`<div class="bar" style="height:${Math.round(v/maxD*100)}%"><span>K${i+1}</span></div>`).join("");
       const l=LESSONS[state.level]||LESSONS.A1;
-      $("readText").textContent=state.diacritics?l.arVowel:l.arPlain; $("readTr").textContent=l.tr;
-      $("listenHint").textContent="Matn: "+(state.diacritics?l.listenAr:l.arPlain); $("gTxt").textContent=l.gram;
-      const v=VOCAB[state.vocabIdx%VOCAB.length]; $("vocabCard").textContent=state.diacritics?v.ar:v.plain; $("vocabUz").textContent=v.uz;
-      $("rolePanel").textContent="Rol: "+state.role+" • Daraja: "+state.level;
-      $("aiLog").innerHTML=state.aiHistory.map(m=>`<div class="msg ${m.role}"><strong>${m.role}:</strong> ${m.text}</div>`).join("");
+      const txt=state.diacritics?l.arVowel:l.arPlain;
+      $("readText").innerHTML=txt.split(/\s+/).map(w=>`<span class="tok" data-w="${w}">${w}</span>`).join(" ");
+      $("readTr").textContent=l.tr; $("listenHint").textContent="Matn: "+(state.diacritics?l.listenAr:l.arPlain); $("gTxt").textContent=l.gram;
+      const q=(state.vocabSearch||"").trim().toLowerCase();
+      const list=VOCAB.filter(v=>!q||v.ar.includes(q)||v.plain.includes(q)||v.uz.toLowerCase().includes(q));
+      const v=(list.length?list:VOCAB)[state.vocabIdx%(list.length?list.length:VOCAB.length)];
+      $("vocabCard").textContent=state.diacritics?v.ar:v.plain; $("vocabUz").textContent=v.uz;
+      $("vocabStats").textContent=`O‘rganilgan so‘zlar: ${state.learned.length}/${VOCAB.length}`;
+      $("quizBox").innerHTML=`<p><strong>${l.q}</strong></p>`+l.opts.map((o,i)=>`<label style="display:block;margin:4px 0;"><input type="radio" name="qz" value="${i}" ${i===0?"checked":""}/> ${o}</label>`).join("");
+      $("rosterBody").innerHTML=state.roster.map(r=>`<tr><td>${r.name}</td><td>${r.level}</td><td>${r.pts}</td><td>${r.task}</td></tr>`).join("");
+      $("aiLog").innerHTML=state.aiHistory.map(m=>`<div class="msg ${m.role}"><strong>${m.role}${m.source?" ("+m.source+")":""}:</strong> ${m.text}</div>`).join("");
     }
-    async function checkHealth(){$("healthBox").textContent="Tekshirilmoqda...";try{const r=await fetch(`${state.apiUrl}/api/health`),d=await r.json();$("healthBox").innerHTML=`<span class="ok">OK (${r.status})</span> v=${d.version} kid=${d.kid}`;}catch(e){$("healthBox").innerHTML=`<span class="err">${e.message}</span>`;}}
+    $("arKeys").innerHTML=AR_KEYS.map(k=>`<button type="button" data-k="${k}">${k===" "?"Space":k}</button>`).join("");
+    $("arKeys").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("writeIn").value+=b.dataset.k;});
+    document.addEventListener("click",e=>{const t=e.target.closest(".tok");if(t)$("wordInfo").textContent=`Tanlangan so‘z: ${t.dataset.w} — daraja ${state.level}`;});
+    async function checkHealth(){$("healthBox").textContent="Tekshirilmoqda...";try{const r=await fetch(`${state.apiUrl}/api/health`),d=await r.json();$("healthBox").innerHTML=`<span class="ok">OK (${r.status})</span> v=${d.version} secret=${d.signingConfigured}`;}catch(e){$("healthBox").innerHTML=`<span class="err">${e.message}</span>`;}}
     document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll("section.card").forEach(s=>s.classList.toggle("hidden",s.id!=="t-"+b.dataset.t));});
     $("diacriticsBtn").onclick=()=>{state.diacritics=!state.diacritics;save();render();};
     $("theme").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";save();render();};
@@ -116,19 +152,24 @@
     $("roleSelect").onchange=e=>{state.role=e.target.value;save();render();};
     $("saveApi").onclick=()=>{state.apiUrl=($("apiUrl").value||DEFAULT_API).trim().replace(/\/+$/,"");save();checkHealth();};
     $("checkHealth").onclick=checkHealth;
-    $("resetState").onclick=()=>{localStorage.removeItem(STORAGE_KEY);state.skills={listen:0,read:0,write:0,speak:0};state.aiHistory=[];state.apiUrl=DEFAULT_API;render();};
+    $("authSave").onclick=()=>{state.user={name:$("authName").value.trim()||"Talaba",email:$("authEmail").value.trim(),consent:$("authConsent").checked};save();render();$("authOut").innerHTML='<span class="ok">Sessiya saqlandi.</span>';};
+    $("authReset").onclick=()=>{state.user={name:"Mehmon",email:"",consent:true};save();render();};
+    $("resetState").onclick=()=>{localStorage.removeItem(STORAGE_KEY);state.skills={listen:0,read:0,write:0,speak:0};state.aiHistory=[];state.learned=[];state.apiUrl=DEFAULT_API;render();};
     $("exportState").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download="lisan-progress.json";a.click();};
     $("importState").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{Object.assign(state,JSON.parse(await f.text()));save();render();}catch{alert("Noto‘g‘ri JSON");}};
-    $("readCheck").onclick=()=>{if(!$("readAns").value.trim())return;$("readOut").innerHTML='<span class="ok">+25% Reading</span>';state.skills.read=Math.min(100,state.skills.read+25);save();render();};
+    $("readCheck").onclick=()=>{if(!$("readAns").value.trim())return;bumpDay();state.skills.read=Math.min(100,state.skills.read+25);save();render();$("readOut").innerHTML='<span class="ok">+25% Reading</span>';};
     $("play").onclick=()=>{if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance((LESSONS[state.level]||LESSONS.A1).listenAr);u.lang="ar-SA";speechSynthesis.speak(u);};
     $("stop").onclick=()=>speechSynthesis?.cancel();
-    $("listenDone").onclick=()=>{state.skills.listen=Math.min(100,state.skills.listen+25);save();render();};
-    $("wCheck").onclick=async()=>{const t=$("writeIn").value.trim();if(!t)return;$("wOut").textContent="Tahlil...";const r=await fetch(`${state.apiUrl}/api/ai/chat`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({level:state.level,message:"Tahlil: "+t})});const d=await r.json();state.skills.write=Math.min(100,state.skills.write+25);save();render();$("wOut").textContent=d.reply||d.error;};
-    let rec=null;$("rec").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;$("speakOut").textContent="Eshitilmoqda...";rec=new SR();rec.lang="ar-SA";rec.onresult=e=>$("speakOut").textContent=e.results[0][0].transcript;rec.start();};
-    $("speakDone").onclick=()=>{state.skills.speak=Math.min(100,state.skills.speak+25);save();render();};
-    $("vNext").onclick=()=>{state.vocabIdx=(state.vocabIdx+1)%VOCAB.length;save();render();};
-    $("vLearned").onclick=()=>alert("Saqlandi.");
-    $("aiSend").onclick=async()=>{const m=$("aiIn").value.trim();if(!m)return;$("aiIn").value="";state.aiHistory.push({role:"user",text:m});render();try{const r=await fetch(`${state.apiUrl}/api/ai/chat`,{method:"POST",headers:{"Content-Type":"application/json","X-Idempotency-Key":String(Date.now())},body:JSON.stringify({level:state.level,message:m})});const d=await r.json();state.aiHistory.push({role:"ai",text:d.reply||d.error||"Javob yo‘q"});}catch(e){state.aiHistory.push({role:"ai",text:e.message});}save();render();};
+    $("listenDone").onclick=()=>{bumpDay();state.skills.listen=Math.min(100,state.skills.listen+25);save();render();};
+    $("wCheck").onclick=async()=>{const t=$("writeIn").value.trim();if(!t)return;$("wOut").textContent="Tahlil...";const r=await fetch(`${state.apiUrl}/api/ai/chat`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({level:state.level,message:"Tahlil: "+t})});const d=await r.json();bumpDay();state.skills.write=Math.min(100,state.skills.write+25);save();render();$("wOut").textContent=`[${d.source||"api"}] `+(d.reply||d.error);};
+    let rec=null;$("rec").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("speakOut").textContent="Brauzer SpeechRecognition qo‘llab-quvvatlamaydi.";return;}if(rec){rec.stop();rec=null;return;}rec=new SR();rec.lang="ar-SA";rec.onresult=e=>$("speakOut").textContent="Tanildi: "+e.results[0][0].transcript;rec.start();$("speakOut").textContent="Eshitilmoqda...";};
+    $("speakDone").onclick=()=>{bumpDay();state.skills.speak=Math.min(100,state.skills.speak+25);save();render();};
+    $("vocabSearch").oninput=e=>{state.vocabSearch=e.target.value;state.vocabIdx=0;render();};
+    $("vNext").onclick=()=>{state.vocabIdx++;save();render();};
+    $("vLearned").onclick=()=>{const v=VOCAB[state.vocabIdx%VOCAB.length];if(!state.learned.includes(v.ar))state.learned.push(v.ar);save();render();};
+    $("quizSubmit").onclick=()=>{const l=LESSONS[state.level]||LESSONS.A1;const sel=Number(document.querySelector('input[name="qz"]:checked')?.value||0);bumpDay();$("quizOut").innerHTML=sel===l.ans?'<span class="ok">To‘g‘ri!</span>':'<span class="err">Xato, qayta urinib ko‘ring.</span>';render();};
+    $("taskAdd").onclick=()=>{const title=$("taskTitle").value.trim();if(!title)return;state.roster.unshift({name:state.user.name,level:state.level,pts:100,task:`${title} (${$("taskTime").value||15}m)`});$("taskTitle").value="";save();render();};
+    $("aiSend").onclick=async()=>{const m=$("aiIn").value.trim();if(!m)return;$("aiIn").value="";state.aiHistory.push({role:"user",text:m});render();try{const r=await fetch(`${state.apiUrl}/api/ai/chat`,{method:"POST",headers:{"Content-Type":"application/json","X-Idempotency-Key":String(Date.now())},body:JSON.stringify({level:state.level,message:m})});const d=await r.json();state.aiHistory.push({role:"ai",text:d.reply||d.error||"Javob yo‘q",source:d.source});}catch(e){state.aiHistory.push({role:"ai",text:e.message});}bumpDay();save();render();};
     $("cSign").onclick=async()=>{const fullName=$("studentName").value.trim();if(fullName.length<2)return;const r=await fetch(`${state.apiUrl}/api/certificates/sign`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({level:state.level,fullName})});const d=await r.json();if(d.certId)$("cIn").value=d.certId;$("certOut").textContent=JSON.stringify(d,null,2);};
     $("cChk").onclick=async()=>{const id=encodeURIComponent($("cIn").value.trim()),name=encodeURIComponent($("studentName").value.trim());const r=await fetch(`${state.apiUrl}/api/certificates/verify?id=${id}${name?"&fullName="+name:""}`);$("certOut").textContent=JSON.stringify(await r.json(),null,2);};
     $("cPrint").onclick=()=>window.print();
