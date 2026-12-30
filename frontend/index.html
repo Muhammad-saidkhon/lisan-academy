@@ -1,51 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LISAN ACADEMY — لِسَان (v0.7 Pro)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LISAN ACADEMY — Arab tili akademiyasi</title>
   <style>
-    :root {
-      --bg:#f4f6fa; --card:#fff; --text:#121826; --muted:#5b6578;
-      --accent:#0f766e; --gold:#c59b27; --navy:#0f243e; --border:#dde3ee;
-    }
-    [data-theme="dark"] {
-      --bg:#0c1118; --card:#151c27; --text:#edf2f7; --muted:#98a4b8;
-      --accent:#2dd4bf; --gold:#d4af37; --navy:#93c5fd; --border:#263142;
-    }
+    :root { --bg:#f6f3ff; --surface:#fff; --surface-2:#efeaff; --text:#1b1433; --muted:#5d537a; --primary:#6d28d9; --primary-dark:#4c1d95; --accent:#0ea5e9; --ok:#059669; --err:#dc2626; --border:#ddd4f8; }
+    [data-theme="dark"] { --bg:#110d1d; --surface:#1b152d; --surface-2:#261e40; --text:#f3efff; --muted:#b6aad9; --primary:#8b5cf6; --primary-dark:#6d28d9; --accent:#38bdf8; --ok:#34d399; --err:#f87171; --border:#362a5c; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    .wrap { max-width:1060px; margin:0 auto; padding:18px; }
-    header, .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:14px; }
-    header { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; }
-    .brand { display:flex; gap:12px; align-items:center; }
-    .brand img { width:54px; height:54px; object-fit:contain; border-radius:12px; border:1px solid var(--gold); background:#fff; padding:4px; }
-    .ar { font-family:"Amiri","Geeza Pro","Traditional Arabic",serif; direction:rtl; unicode-bidi:isolate; }
-    .title-en { font-family:"Cinzel",Georgia,serif; letter-spacing:0.04em; }
-    .row, nav { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-    nav { margin:12px 0; }
-    button, select, textarea, input { font:inherit; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); padding:8px 12px; }
-    button { cursor:pointer; }
-    button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
-    .ar-box { font-size:28px; line-height:2.1; text-align:right; background:var(--bg); border-radius:12px; padding:16px; margin:12px 0; }
-    .cert-frame { border:3px solid var(--gold); border-radius:16px; padding:24px; background:var(--bg); margin:10px 0; }
-    .cert-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:14px; font-size:14px; color:var(--muted); }
-    .cert-ref { width:100%; max-height:340px; object-fit:contain; border-radius:12px; border:1px solid var(--border); background:#fff; margin-top:12px; }
-    .cert-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-top:12px; }
-    .cert-badge { border:1px solid var(--border); border-radius:10px; padding:10px; text-align:center; font-weight:600; cursor:pointer; }
-    .list { margin:8px 0 0; padding-left:18px; }
-    .muted { color:var(--muted); font-size:14px; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:1080px; margin:0 auto; padding:16px; }
+    header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px 18px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand img { width:42px; height:42px; border-radius:10px; object-fit:cover; }
+    .brand h1 { margin:0; font-size:18px; }
+    .brand small { color:var(--muted); display:block; }
+    .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    nav { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0; }
+    button,input,select,textarea { font:inherit; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); padding:9px 12px; }
+    button { cursor:pointer; font-weight:600; }
+    button.primary,nav button.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:14px; }
     .hidden { display:none; }
-    @media print {
-      body { background:#fff; color:#000; }
-      header, nav, #t-cert .row, #t-cert p#cOut, .cert-grid, #t-cert > h2 { display:none !important; }
-      .wrap { max-width:none; padding:0; }
-      .card, .cert-frame { border-width:4px; border-color:#c59b27; background:#fff; margin:0; }
-      .cert-ref { max-height:260px; }
-    }
+    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:12px 0; }
+    .stat { background:var(--surface-2); border-radius:12px; padding:12px; }
+    .stat .val { font-size:22px; font-weight:700; }
+    .ar { direction:rtl; text-align:right; font-size:24px; line-height:2; background:var(--surface-2); border-radius:12px; padding:14px; margin:10px 0; }
+    .status { padding:10px 12px; border-radius:10px; background:var(--surface-2); margin-top:10px; white-space:pre-wrap; }
+    .ok { color:var(--ok); } .err { color:var(--err); }
+    .msg { padding:10px 12px; border-radius:10px; margin:6px 0; background:var(--surface-2); }
+    .msg.user { border-left:4px solid var(--primary); } .msg.ai { border-left:4px solid var(--accent); }
+    @media print { header,nav,.no-print { display:none; } body { background:#fff; color:#000; } }
   </style>
 </head>
 <body>
@@ -53,382 +38,100 @@
     <header>
       <div class="brand">
         <img src="./assets/logo.jpg" alt="LISAN ACADEMY" onerror="this.style.display='none'" />
-        <div>
-          <h1 class="title-en" style="margin:0;font-size:21px;">LISAN ACADEMY <span class="ar" lang="ar">لِسَان</span></h1>
-          <small id="meta" class="muted"></small>
-        </div>
+        <div><h1>LISAN ACADEMY <span style="color:var(--primary)">لِسَان</span></h1><small>Arab tili akademiyasi • A1–C2</small></div>
       </div>
-      <div class="row" id="lvls"></div>
       <div class="row">
+        <select id="levelSelect"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
+        <select id="roleSelect"><option value="student">O‘quvchi</option><option value="teacher">Ustoz</option><option value="admin">Admin</option></select>
         <button id="diacriticsBtn" type="button">Harakat: ON</button>
         <button id="theme" type="button">Tungi rejim</button>
       </div>
     </header>
-
     <nav id="tabs">
-      <button class="active" data-t="dash">Dashboard</button>
-      <button data-t="read">Reading</button>
-      <button data-t="listen">Listening</button>
-      <button data-t="write">Writing</button>
-      <button data-t="speak">Speaking</button>
-      <button data-t="vocab">Vocabulary</button>
-      <button data-t="gram">Grammar</button>
-      <button data-t="ai">AI</button>
-      <button data-t="cert">Certificates</button>
+      <button class="active" data-t="dash">Dashboard</button><button data-t="read">Reading</button><button data-t="listen">Listening</button>
+      <button data-t="write">Writing</button><button data-t="speak">Speaking</button><button data-t="vocab">Vocabulary</button>
+      <button data-t="gram">Grammar</button><button data-t="ai">AI Ustoz</button><button data-t="cert">Sertifikatlar</button>
     </nav>
-
     <section class="card" id="t-dash">
-      <h2>Dashboard</h2>
-      <p id="stats"></p>
-      <div class="row">
-        <input id="apiUrl" placeholder="Worker API URL (masalan: https://lisan-api.example.workers.dev)" style="flex:1;min-width:260px;" />
-        <button id="saveApi" type="button">API saqlash</button>
-        <button id="resetState" type="button">Progressni tozalash</button>
+      <h2>Boshqaruv paneli</h2>
+      <div class="grid-4">
+        <div class="stat"><div>Listening</div><div class="val" id="sListen">0%</div></div>
+        <div class="stat"><div>Reading</div><div class="val" id="sRead">0%</div></div>
+        <div class="stat"><div>Writing</div><div class="val" id="sWrite">0%</div></div>
+        <div class="stat"><div>Speaking</div><div class="val" id="sSpeak">0%</div></div>
+      </div>
+      <div class="row no-print">
+        <input id="apiUrl" style="flex:1;min-width:260px;" />
+        <button id="saveApi" class="primary" type="button">API saqlash</button>
+        <button id="checkHealth" type="button">API tekshirish</button>
         <button id="exportState" type="button">JSON eksport</button>
-        <label style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer;">
-          JSON import
-          <input id="importState" type="file" accept="application/json" style="display:none;" />
-        </label>
+        <label class="row" style="cursor:pointer;"><span>JSON import</span><input id="importState" type="file" accept="application/json" style="display:none;" /></label>
+        <button id="resetState" type="button">Tozalash</button>
       </div>
-      <p id="apiStatus" class="muted"></p>
-      <h3>Xatolar daftari (takrorlash uchun)</h3>
-      <ul id="mistakesList" class="list muted"></ul>
+      <div id="healthBox" class="status">Tekshirilmagan.</div>
+      <div id="rolePanel" class="status"></div>
     </section>
-
-    <section class="card hidden" id="t-read">
-      <h2>Reading</h2>
-      <div class="ar-box ar" lang="ar" id="rAr"></div>
-      <p id="rUz"></p>
-      <div class="row" id="rOpts"></div>
-      <p id="rRes"></p>
-    </section>
-
-    <section class="card hidden" id="t-listen">
-      <h2>Listening</h2>
-      <button id="play" type="button">Eshitish</button>
-      <button id="stop" type="button">To‘xtatish</button>
-    </section>
-
-    <section class="card hidden" id="t-write">
-      <h2>Writing</h2>
-      <textarea id="wArea" class="ar" lang="ar" rows="3" style="width:100%;font-size:24px;">أَنَا أَتَعَلَّمُ العَرَبِيَّةَ</textarea>
-      <button id="wCheck" type="button" style="margin-top:8px;">Tekshirish</button>
-      <p id="wRes"></p>
-    </section>
-
-    <section class="card hidden" id="t-speak">
-      <h2>Speaking</h2>
-      <button id="rec" type="button">Yozish / To‘xtatish</button>
-      <p id="recMsg"></p>
-      <audio id="recAudio" controls class="hidden" style="width:100%;"></audio>
-    </section>
-
-    <section class="card hidden" id="t-vocab">
-      <h2>Vocabulary</h2>
-      <div class="ar-box ar" lang="ar" id="vAr"></div>
-      <p id="vUz"></p>
-      <button id="vNext" type="button">Keyingi</button>
-    </section>
-
+    <section class="card hidden" id="t-read"><h2>Reading</h2><div id="readText" class="ar"></div><p id="readTr"></p><div class="row"><input id="readAns" placeholder="Qisqa xulosa..." style="flex:1;" /><button id="readCheck" class="primary" type="button">Tekshirish</button></div><div id="readOut" class="status"></div></section>
+    <section class="card hidden" id="t-listen"><h2>Listening</h2><p id="listenHint"></p><div class="row"><button id="play" class="primary" type="button">Eshitish</button><button id="stop" type="button">To‘xtatish</button><button id="listenDone" type="button">+25%</button></div><div id="listenOut" class="status"></div></section>
+    <section class="card hidden" id="t-write"><h2>Writing</h2><textarea id="writeIn" rows="4" style="width:100%;" placeholder="اكتب هنا..."></textarea><div class="row" style="margin-top:8px;"><button id="wCheck" class="primary" type="button">AI tahlil</button></div><div id="wOut" class="status"></div></section>
+    <section class="card hidden" id="t-speak"><h2>Speaking</h2><div class="row"><button id="rec" class="primary" type="button">Yozish / To‘xtatish</button><button id="speakDone" type="button">+25%</button></div><div id="speakOut" class="status"></div></section>
+    <section class="card hidden" id="t-vocab"><h2>Vocabulary</h2><div id="vocabCard" class="ar"></div><p id="vocabUz"></p><div class="row"><button id="vNext" class="primary" type="button">Keyingi</button><button id="vLearned" type="button">O‘rganildi</button></div></section>
     <section class="card hidden" id="t-gram"><h2>Grammar</h2><p id="gTxt"></p></section>
-
-    <section class="card hidden" id="t-ai">
-      <h2>AI Assistant</h2>
-      <div class="row"><input id="aiIn" placeholder="Savol..." style="flex:1;"><button id="aiSend" type="button">Yuborish</button></div>
-      <div id="aiOut"></div>
-    </section>
-
-    <section class="card hidden" id="t-cert">
-      <h2>Certificates</h2>
-      <div class="cert-frame" id="certPreview">
-        <div class="ar" lang="ar" style="font-size:28px;text-align:center;">أَكَادِيمِيَّةُ لِسَان — شَهَادَةُ إِتْمَامِ دَوْرَةٍ</div>
-        <h3 id="cHolder" style="text-align:center;margin:10px 0 4px;">Talaba ismi ko‘rsatilmagan</h3>
-        <p style="text-align:center;margin:4px 0;">Daraja: <b id="cLvl">A1</b> • ID: <code id="cId"></code></p>
-        <div class="cert-meta">
-          <span id="cDate">Sana: —</span>
-          <span id="cSigStatus">Holat: Namuna</span>
-        </div>
-        <img class="cert-ref" src="./assets/certs-grid.jpg" alt="A1-C2 sertifikat shablonlari" onerror="this.style.display='none'" />
-      </div>
-      <div class="row">
-        <input id="studentName" placeholder="Talaba F.I.Sh. (imzo uchun)" style="flex:1;min-width:200px;" />
-        <button id="cSign" type="button">Sertifikat imzolash (API)</button>
-        <button id="cPrint" type="button">Chop etish / PDF</button>
-      </div>
-      <div class="row" style="margin-top:8px;">
-        <input id="cIn" placeholder="LSN-A1-..." style="flex:1;min-width:200px;" />
-        <button id="cChk" type="button">Tekshirish</button>
-      </div>
-      <p id="cOut"></p>
-      <p id="cVerifyLink" class="muted"></p>
-      <div class="cert-grid" id="certLevels"></div>
-    </section>
+    <section class="card hidden" id="t-ai"><h2>AI Ustoz</h2><div id="aiLog"></div><div class="row" style="margin-top:8px;"><input id="aiIn" placeholder="Savol..." style="flex:1;" /><button id="aiSend" class="primary" type="button">Yuborish</button></div></section>
+    <section class="card hidden" id="t-cert"><h2>Sertifikatlar</h2><div class="row no-print"><input id="studentName" placeholder="F.I.Sh." style="flex:1;min-width:200px;" /><button id="cSign" class="primary" type="button">Imzolash</button><button id="cPrint" type="button">Chop etish</button></div><div class="row no-print" style="margin-top:8px;"><input id="cIn" placeholder="LSN-..." style="flex:1;min-width:200px;" /><button id="cChk" type="button">Tekshirish</button></div><div id="certOut" class="status"></div></section>
   </div>
-
   <script>
-    const STORAGE_KEY = "lisan_v05_state";
-    const DIACRITICS_RE = /[\u064B-\u065F\u0670]/g;
-    const D = {
-      A1:{m:"O‘zbekcha ko‘proq",c:"#2f855a",ar:"السَّلَامُ عَلَيْكُمْ، أَنَا طَالِبٌ.",uz:"Assalomu alaykum, men talabaman.",opts:["Talaba","Shifokor"],ans:0,v:["كِتَابٌ — Kitob","قَلَمٌ — Qalam"],g:"Mubtado + Xabar"},
-      A2:{m:"O‘zbekcha + arabcha",c:"#0f766e",ar:"أَقْرَأُ كِتَابًا كُلَّ صَبَاحٍ.",uz:"Har tong kitob o‘qiyman.",opts:["Ertalab","Kechqurun"],ans:0,v:["مَكْتَبَةٌ — Kutubxona","يَوْمٌ — Kun"],g:"Hozirgi zamon fe’li"},
-      B1:{m:"Arabcha ko‘payadi",c:"#1d4ed8",ar:"تُسَاعِدُ التِّقْنِيَّةُ عَلَى التَّعَلُّمِ.",uz:"Texnologiya o‘rganishga yordam beradi.",opts:["التعلم","النوم"],ans:0,v:["مَهَارَةٌ — Ko‘nikma","نُصُوصٌ — Matnlar"],g:"Jar-majrur va izofa"},
-      B2:{m:"Arabcha asosiy til",c:"#7c2d12",ar:"إِنَّ الِاسْتِمْرَارَ يَبْنِي المَهَارَةَ.",uz:"Davomiylik mahorat quradi.",opts:["الاستمرار","النسيان"],ans:0,v:["رُسُوخٌ — Mustahkamlik","سِيَاقٌ — Kontekst"],g:"«إِنَّ» va ergash gap"},
-      C1:{m:"Asosan arabcha",c:"#6d28d9",ar:"تَتَجَلَّى البَلَاغَةُ فِي السِّيَاقِ.",uz:"Balog‘at kontekstda ko‘rinadi.",opts:["السياق","الطول"],ans:0,v:["بَلَاغَةٌ — Balog‘at","لَفْظٌ — Lafz"],g:"Uslubiy bog‘lanish"},
-      C2:{m:"Deyarli to‘liq arabcha",c:"#0f243e",ar:"يَسْتَدْعِي التَّحْقِيقُ تَمْيِيزًا دَقِيقًا.",uz:"Tahqiq aniq farqlashni talab qiladi.",opts:["تمييز دقيق","تخمين"],ans:0,v:["مَجَازٌ — Majoz","حَقِيقَةٌ — Haqiqat"],g:"Semantika va balog‘at"}
+    const DEFAULT_API="https://lisan-academy-api.uzbunkown09.workers.dev", STORAGE_KEY="lisan_academy_state_v1";
+    const LESSONS={
+      A1:{arVowel:"السَّلَامُ عَلَيْكُمْ، أَنَا طَالِبٌ.",arPlain:"السلام عليكم، أنا طالب.",tr:"Assalomu alaykum, men talabaman.",listenAr:"مَرْحَبًا بِكُمْ.",gram:"Ismiy gap: mubtado va xabar."},
+      A2:{arVowel:"أَدْرُسُ الْعَرَبِيَّةَ كُلَّ يَوْمٍ.",arPlain:"أدرس العربية كل يوم.",tr:"Har kuni arab tilini o‘rganaman.",listenAr:"ذَهَبَ أَحْمَدُ.",gram:"Moziy va muzori‘ fe’llari."},
+      B1:{arVowel:"تُسَاعِدُ التِّقْنِيَّاتُ الْحَدِيثَةُ.",arPlain:"تساعد التقنيات الحديثة.",tr:"Zamonaviy texnologiyalar yordam beradi.",listenAr:"نَاقَشَ الطُّلَّابُ.",gram:"Maf‘ulun bihi va hol."},
+      B2:{arVowel:"إِنَّ الْمُثَابَرَةَ تَبْنِي الْمَعْرِفَةَ.",arPlain:"إن المثابرة تبني المعرفة.",tr:"Qat’iyat bilimni mustahkamlaydi.",listenAr:"تَعْتَمِدُ الْبَلَاغَةُ.",gram:"Inna va uning opa-singillari."},
+      C1:{arVowel:"يَتَجَلَّى إِتْقَانُ اللُّغَةِ فِي السِّيَاقِ.",arPlain:"يتجلى إتقان اللغة في السياق.",tr:"Tilni bilish kontekstda ko‘rinadi.",listenAr:"تَتَنَوَّعُ الْأَسَالِيبُ.",gram:"Shart gaplar."},
+      C2:{arVowel:"لَا يَسْتَقِيمُ الْبَيَانُ إِلَّا بِالدِّقَّةِ.",arPlain:"لا يستقيم البيان إلا بالدقة.",tr:"Bayon aniqlik bilan komil bo‘ladi.",listenAr:"تُعَدُّ الْمُعْجَمِيَّةُ.",gram:"Usuliy tahlil."}
     };
-
-    const defaultState = {
-      lvl:"A1", tab:"dash", theme:"light", diacritics:true,
-      done:0, vi:0, apiUrl:"", lastCertId:"", studentName:"", certDate:"", certVerified:false,
-      mistakes:[]
-    };
-    let state = { ...defaultState };
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      state = { ...defaultState, ...saved };
-      if (!D[state.lvl]) state.lvl = "A1";
-      if (!Array.isArray(state.mistakes)) state.mistakes = [];
-    } catch {}
-
-    const fmtAr = (t) => (state.diacritics ? t : t.replace(DIACRITICS_RE, "")).normalize("NFC");
-    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
-
-    const lvls = document.getElementById("lvls");
-    const cg = document.getElementById("certLevels");
-    Object.entries(D).forEach(([k, v]) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = k;
-      b.onclick = () => { state.lvl = k; state.vi = 0; saveState(); const qCert = new URLSearchParams(window.location.search).get("cert");
-    if (qCert) {
-      state.tab = "cert";
-      document.getElementById("cIn").value = qCert.toUpperCase();
+    const VOCAB=[{ar:"مُعَلِّمٌ",plain:"معلم",uz:"O‘qituvchi"},{ar:"كِتَابٌ",plain:"كتاب",uz:"Kitob"},{ar:"مَدْرَسَةٌ",plain:"مدرسة",uz:"Maktab"}];
+    const state={apiUrl:DEFAULT_API,level:"A1",role:"student",diacritics:true,theme:"light",vocabIdx:0,skills:{listen:0,read:0,write:0,speak:0},aiHistory:[]};
+    const $=id=>document.getElementById(id);
+    const save=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+    function load(){try{const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(p){Object.assign(state,p,{apiUrl:(p.apiUrl||DEFAULT_API).trim().replace(/\/+$/,""),skills:Object.assign({listen:0,read:0,write:0,speak:0},p.skills||{})});}}catch{}}
+    function render(){
+      document.documentElement.setAttribute("data-theme",state.theme);
+      $("theme").textContent=state.theme==="dark"?"Yorug‘ rejim":"Tungi rejim";
+      $("diacriticsBtn").textContent=state.diacritics?"Harakat: ON":"Harakat: OFF";
+      $("levelSelect").value=state.level; $("roleSelect").value=state.role; $("apiUrl").value=state.apiUrl;
+      ["listen","read","write","speak"].forEach(k=>$("s"+k[0].toUpperCase()+k.slice(1)).textContent=state.skills[k]+"%");
+      const l=LESSONS[state.level]||LESSONS.A1;
+      $("readText").textContent=state.diacritics?l.arVowel:l.arPlain; $("readTr").textContent=l.tr;
+      $("listenHint").textContent="Matn: "+(state.diacritics?l.listenAr:l.arPlain); $("gTxt").textContent=l.gram;
+      const v=VOCAB[state.vocabIdx%VOCAB.length]; $("vocabCard").textContent=state.diacritics?v.ar:v.plain; $("vocabUz").textContent=v.uz;
+      $("rolePanel").textContent="Rol: "+state.role+" • Daraja: "+state.level;
+      $("aiLog").innerHTML=state.aiHistory.map(m=>`<div class="msg ${m.role}"><strong>${m.role}:</strong> ${m.text}</div>`).join("");
     }
-    render();
-    if (qCert) {
-      document.getElementById("cChk").click();
-    } };
-      lvls.appendChild(b);
-
-      const card = document.createElement("div");
-      card.className = "cert-badge";
-      card.style.borderColor = v.c;
-      card.textContent = `${k} Shablon`;
-      card.onclick = () => { state.lvl = k; saveState(); render(); };
-      cg.appendChild(card);
-    });
-
-    function setTab(tab) {
-      state.tab = tab;
-      saveState();
-      document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("active", x.dataset.t === tab));
-      document.querySelectorAll("section[id^='t-']").forEach(s => s.classList.add("hidden"));
-      const el = document.getElementById("t-" + tab);
-      if (el) el.classList.remove("hidden");
-    }
-
-    function applyTheme() {
-      const isDark = state.theme === "dark";
-      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-      document.getElementById("theme").textContent = isDark ? "Kunduzgi rejim" : "Tungi rejim";
-      document.getElementById("diacriticsBtn").textContent = state.diacritics ? "Harakat: ON" : "Harakat: OFF";
-    }
-
-    function renderMistakes() {
-      const ul = document.getElementById("mistakesList");
-      if (!state.mistakes.length) {
-        ul.innerHTML = "<li>Hozircha xatolar yo‘q.</li>";
-        return;
-      }
-      ul.innerHTML = state.mistakes.slice(0, 8).map(m => `<li><b>${m.lvl}</b>: ${m.text}</li>`).join("");
-    }
-
-    function render() {
-      const x = D[state.lvl];
-      applyTheme();
-      setTab(state.tab);
-      [...lvls.children].forEach(b => b.classList.toggle("active", b.textContent === state.lvl));
-      document.getElementById("meta").textContent = `${state.lvl} • ${x.m}`;
-      document.getElementById("stats").textContent = `Daraja: ${state.lvl} | Yakunlangan: ${state.done} ta | Xatolar: ${state.mistakes.length} ta | Kunlik maqsad: 20 daq`;
-      document.getElementById("apiUrl").value = state.apiUrl || "";
-      document.getElementById("apiStatus").textContent = state.apiUrl ? `Ulangan API: ${state.apiUrl}` : "API URL hali kiritilmagan (faqat lokal rejim).";
-      renderMistakes();
-
-      document.getElementById("rAr").textContent = fmtAr(x.ar);
-      document.getElementById("rUz").textContent = x.uz;
-      const ro = document.getElementById("rOpts");
-      ro.innerHTML = "";
-      x.opts.forEach((o, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = o;
-        b.onclick = () => {
-          const ok = i === x.ans;
-          document.getElementById("rRes").textContent = ok ? "To‘g‘ri!" : "Qayta urining.";
-          if (ok) {
-            state.done++;
-          } else {
-            state.mistakes.unshift({ lvl: state.lvl, text: `Reading savolida «${o}» tanlandi` });
-          }
-          saveState();
-          render();
-        };
-        ro.appendChild(b);
-      });
-
-      document.getElementById("vAr").textContent = fmtAr(x.v[state.vi % x.v.length]);
-      document.getElementById("vUz").textContent = "Kartani almashtirish uchun «Keyingi» bosing.";
-      document.getElementById("gTxt").textContent = x.g;
-
-      const certId = state.lastCertId || `LSN-${state.lvl}-2026`;
-      const shareUrl = new URL(window.location.href);
-      shareUrl.searchParams.set("cert", certId);
-      document.getElementById("cVerifyLink").textContent = `Tekshirish havolasi: ${shareUrl.toString()}`;
-      document.getElementById("cId").textContent = certId;
-      document.getElementById("cLvl").textContent = state.lvl;
-      document.getElementById("cHolder").textContent = state.studentName || "Talaba ismi ko‘rsatilmagan";
-      document.getElementById("cDate").textContent = `Sana: ${state.certDate || "—"}`;
-      document.getElementById("cSigStatus").textContent = `Holat: ${state.certVerified ? "Imzolangan / Tasdiqlangan" : "Namuna"}`;
-      document.getElementById("studentName").value = state.studentName || "";
-      document.getElementById("certPreview").style.borderColor = x.c;
-    }
-
-    document.getElementById("tabs").onclick = e => {
-      const b = e.target.closest("button[data-t]");
-      if (b) setTab(b.dataset.t);
-    };
-    document.getElementById("diacriticsBtn").onclick = () => { state.diacritics = !state.diacritics; saveState(); render(); };
-    document.getElementById("theme").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); };
-    document.getElementById("saveApi").onclick = () => { state.apiUrl = document.getElementById("apiUrl").value.trim().replace(/\/+$/, ""); saveState(); render(); };
-    document.getElementById("resetState").onclick = () => { state = { ...defaultState }; saveState(); render(); };
-    document.getElementById("exportState").onclick = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `lisan-progress-${state.lvl}.json`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    };
-    document.getElementById("importState").onchange = async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        state = { ...defaultState, ...parsed, mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [] };
-        if (!D[state.lvl]) state.lvl = "A1";
-        saveState();
-        render();
-        document.getElementById("apiStatus").textContent = "Progress JSON fayldan tiklandi.";
-      } catch {
-        document.getElementById("apiStatus").textContent = "JSON faylni o‘qib bo‘lmadi.";
-      }
-      e.target.value = "";
-    };
-
-    document.getElementById("play").onclick = () => {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(D[state.lvl].ar);
-      u.lang = "ar-SA";
-      window.speechSynthesis.speak(u);
-    };
-    document.getElementById("stop").onclick = () => window.speechSynthesis?.cancel();
-
-    document.getElementById("wCheck").onclick = () => {
-      const t = document.getElementById("wArea").value.trim();
-      const wc = t ? t.split(/\s+/).length : 0;
-      document.getElementById("wRes").textContent = `So‘z: ${wc} • Harakat: ${/[\u064B-\u065F]/.test(t) ? "bor" : "yo‘q"}`;
-    };
-
-    let mr = null, ch = [];
-    document.getElementById("rec").onclick = async () => {
-      const au = document.getElementById("recAudio");
-      if (mr && mr.state === "recording") { mr.stop(); return; }
-      try {
-        const s = await navigator.mediaDevices.getUserMedia({ audio: true });
-        mr = new MediaRecorder(s);
-        ch = [];
-        mr.ondataavailable = e => ch.push(e.data);
-        mr.onstop = () => {
-          au.src = URL.createObjectURL(new Blob(ch, { type: "audio/webm" }));
-          au.classList.remove("hidden");
-          s.getTracks().forEach(t => t.stop());
-          document.getElementById("recMsg").textContent = "Tayyor.";
-        };
-        mr.start();
-        document.getElementById("recMsg").textContent = "Gapiring...";
-      } catch {
-        document.getElementById("recMsg").textContent = "Mikrofon ruxsati yo‘q.";
-      }
-    };
-
-    document.getElementById("vNext").onclick = () => { state.vi++; saveState(); render(); };
-
-    document.getElementById("aiSend").onclick = async () => {
-      const q = document.getElementById("aiIn").value.trim();
-      if (!q) return;
-      const out = document.getElementById("aiOut");
-      if (state.apiUrl) {
-        try {
-          const res = await fetch(`${state.apiUrl}/api/ai/chat`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "X-Idempotency-Key": crypto.randomUUID() },
-            body: JSON.stringify({ level: state.lvl, message: q })
-          });
-          const data = await res.json();
-          out.innerHTML = `<p><b>Lisan AI (${state.lvl}):</b> ${data.reply || JSON.stringify(data)}</p>` + out.innerHTML;
-          document.getElementById("aiIn").value = "";
-          return;
-        } catch {}
-      }
-      out.innerHTML = `<p><b>Lisan AI (${state.lvl}):</b> "${q}" bo‘yicha o‘zak va harakatni tekshiring.</p>` + out.innerHTML;
-      document.getElementById("aiIn").value = "";
-    };
-
-    document.getElementById("cSign").onclick = async () => {
-      const fullName = document.getElementById("studentName").value.trim();
-      if (!fullName) { document.getElementById("cOut").textContent = "Avval talaba ismini kiriting."; return; }
-      state.studentName = fullName;
-      if (!state.apiUrl) { saveState(); render(); document.getElementById("cOut").textContent = "Dashboard’da Worker API URL kiriting."; return; }
-      try {
-        const res = await fetch(`${state.apiUrl}/api/certificates/sign`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-Idempotency-Key": crypto.randomUUID() },
-          body: JSON.stringify({ level: state.lvl, fullName })
-        });
-        const data = await res.json();
-        if (data.certId) {
-          state.lastCertId = data.certId;
-          state.certDate = (data.issuedAt || new Date().toISOString()).slice(0, 10);
-          state.certVerified = true;
-          saveState();
-        }
-        document.getElementById("cOut").textContent = data.certId ? `Imzolandi: ${data.certId}` : JSON.stringify(data);
-        render();
-      } catch {
-        document.getElementById("cOut").textContent = "API bilan bog‘lanib bo‘lmadi.";
-      }
-    };
-
-    document.getElementById("cPrint").onclick = () => window.print();
-
-    document.getElementById("cChk").onclick = async () => {
-      const id = document.getElementById("cIn").value.trim().toUpperCase();
-      const validFormat = /^LSN-(A1|A2|B1|B2|C1|C2)-[A-Z0-9-]+$/.test(id);
-      if (!validFormat) { document.getElementById("cOut").textContent = "Noto‘g‘ri ID formati."; return; }
-      if (state.apiUrl) {
-        try {
-          const nameParam = state.studentName ? `&fullName=${encodeURIComponent(state.studentName)}` : "";
-          const res = await fetch(`${state.apiUrl}/api/certificates/verify?id=${encodeURIComponent(id)}${nameParam}`);
-          const data = await res.json();
-          document.getElementById("cOut").textContent = data.valid ? `Tasdiqlandi: ${id}` : `API javobi: ${JSON.stringify(data)}`;
-          return;
-        } catch {}
-      }
-      document.getElementById("cOut").textContent = "Format to‘g‘ri (lokal tekshiruv).";
-    };
-
-    render();
+    async function checkHealth(){$("healthBox").textContent="Tekshirilmoqda...";try{const r=await fetch(`${state.apiUrl}/api/health`),d=await r.json();$("healthBox").innerHTML=`<span class="ok">OK (${r.status})</span> v=${d.version} kid=${d.kid}`;}catch(e){$("healthBox").innerHTML=`<span class="err">${e.message}</span>`;}}
+    document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll("section.card").forEach(s=>s.classList.toggle("hidden",s.id!=="t-"+b.dataset.t));});
+    $("diacriticsBtn").onclick=()=>{state.diacritics=!state.diacritics;save();render();};
+    $("theme").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";save();render();};
+    $("levelSelect").onchange=e=>{state.level=e.target.value;save();render();};
+    $("roleSelect").onchange=e=>{state.role=e.target.value;save();render();};
+    $("saveApi").onclick=()=>{state.apiUrl=($("apiUrl").value||DEFAULT_API).trim().replace(/\/+$/,"");save();checkHealth();};
+    $("checkHealth").onclick=checkHealth;
+    $("resetState").onclick=()=>{localStorage.removeItem(STORAGE_KEY);state.skills={listen:0,read:0,write:0,speak:0};state.aiHistory=[];state.apiUrl=DEFAULT_API;render();};
+    $("exportState").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download="lisan-progress.json";a.click();};
+    $("importState").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{Object.assign(state,JSON.parse(await f.text()));save();render();}catch{alert("Noto‘g‘ri JSON");}};
+    $("readCheck").onclick=()=>{if(!$("readAns").value.trim())return;$("readOut").innerHTML='<span class="ok">+25% Reading</span>';state.skills.read=Math.min(100,state.skills.read+25);save();render();};
+    $("play").onclick=()=>{if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance((LESSONS[state.level]||LESSONS.A1).listenAr);u.lang="ar-SA";speechSynthesis.speak(u);};
+    $("stop").onclick=()=>speechSynthesis?.cancel();
+    $("listenDone").onclick=()=>{state.skills.listen=Math.min(100,state.skills.listen+25);save();render();};
+    $("wCheck").onclick=async()=>{const t=$("writeIn").value.trim();if(!t)return;$("wOut").textContent="Tahlil...";const r=await fetch(`${state.apiUrl}/api/ai/chat`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({level:state.level,message:"Tahlil: "+t})});const d=await r.json();state.skills.write=Math.min(100,state.skills.write+25);save();render();$("wOut").textContent=d.reply||d.error;};
+    let rec=null;$("rec").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;$("speakOut").textContent="Eshitilmoqda...";rec=new SR();rec.lang="ar-SA";rec.onresult=e=>$("speakOut").textContent=e.results[0][0].transcript;rec.start();};
+    $("speakDone").onclick=()=>{state.skills.speak=Math.min(100,state.skills.speak+25);save();render();};
+    $("vNext").onclick=()=>{state.vocabIdx=(state.vocabIdx+1)%VOCAB.length;save();render();};
+    $("vLearned").onclick=()=>alert("Saqlandi.");
+    $("aiSend").onclick=async()=>{const m=$("aiIn").value.trim();if(!m)return;$("aiIn").value="";state.aiHistory.push({role:"user",text:m});render();try{const r=await fetch(`${state.apiUrl}/api/ai/chat`,{method:"POST",headers:{"Content-Type":"application/json","X-Idempotency-Key":String(Date.now())},body:JSON.stringify({level:state.level,message:m})});const d=await r.json();state.aiHistory.push({role:"ai",text:d.reply||d.error||"Javob yo‘q"});}catch(e){state.aiHistory.push({role:"ai",text:e.message});}save();render();};
+    $("cSign").onclick=async()=>{const fullName=$("studentName").value.trim();if(fullName.length<2)return;const r=await fetch(`${state.apiUrl}/api/certificates/sign`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({level:state.level,fullName})});const d=await r.json();if(d.certId)$("cIn").value=d.certId;$("certOut").textContent=JSON.stringify(d,null,2);};
+    $("cChk").onclick=async()=>{const id=encodeURIComponent($("cIn").value.trim()),name=encodeURIComponent($("studentName").value.trim());const r=await fetch(`${state.apiUrl}/api/certificates/verify?id=${id}${name?"&fullName="+name:""}`);$("certOut").textContent=JSON.stringify(await r.json(),null,2);};
+    $("cPrint").onclick=()=>window.print();
+    load(); render(); checkHealth();
   </script>
-</body>
-</html>
+</body></html>
